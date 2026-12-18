@@ -360,6 +360,21 @@ h1 .handle {
   font-size: 0.95rem;
 }
 
+.project-item .stack a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--motion-duration) var(--motion-ease),
+    text-decoration-color var(--motion-duration) var(--motion-ease);
+}
+
+.project-item .stack a:hover {
+  color: var(--text-main);
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+
 .connect-links-row {
   display: flex;
   align-items: center;
