@@ -49,9 +49,9 @@
       }
     </script>
     <link rel="preload" href="fonts/ubuntu-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=72f11756" />
+    <link rel="stylesheet" href="styles.css?v=c1ca3f65" />
     <script src="language.js?v=48265bcd" defer></script>
-    <script src="media.js?v=6e953425" defer></script>
+    <script src="media.js?v=17a98412" defer></script>
   </head>
   <body>
     <main class="page">
@@ -115,11 +115,36 @@
               </h3>
               <p>Lays Hyprland workspaces out as a grid. Touchpad swipes follow your fingers 1:1 in both directions, and an overview shows every workspace at once.</p>
               <p class="stack">Stack: C++</p>
-              <figure class="project-media">
-                <video src="media/hyprplane.mp4" poster="media/hyprplane-poster.webp" width="1280" height="720"
-                  autoplay muted loop playsinline preload="metadata"
-                  aria-label="Hyprplane: a swipe right moves from the hills to the sea, a swipe down moves from day to night."></video>
-              </figure>
+              <div class="project-media carousel" role="region" aria-roledescription="carousel" aria-label="Hyprplane demos"
+                data-carousel data-dot-label="Video">
+                <div class="carousel-track" tabindex="0">
+                  <figure class="carousel-slide" aria-roledescription="slide" aria-label="1 of 4">
+                    <video src="media/hyprplane-axes.mp4" poster="media/hyprplane-axes.webp"
+                      width="1280" height="720" muted loop playsinline controls preload="auto"></video>
+                    <figcaption>Two axes: sideways changes the place, down changes the time of day.</figcaption>
+                  </figure>
+                  <figure class="carousel-slide" aria-roledescription="slide" aria-label="2 of 4">
+                    <video src="media/hyprplane-follow.mp4" poster="media/hyprplane-follow.webp"
+                      width="1280" height="720" muted loop playsinline controls preload="none"></video>
+                    <figcaption>Follows your fingers 1:1. Stop halfway and the plane waits.</figcaption>
+                  </figure>
+                  <figure class="carousel-slide" aria-roledescription="slide" aria-label="3 of 4">
+                    <video src="media/hyprplane-edge.mp4" poster="media/hyprplane-edge.webp"
+                      width="1280" height="720" muted loop playsinline controls preload="none"></video>
+                    <figcaption>At the edge the plane gives like rubber and springs back.</figcaption>
+                  </figure>
+                  <figure class="carousel-slide" aria-roledescription="slide" aria-label="4 of 4">
+                    <video src="media/hyprplane-overview.mp4" poster="media/hyprplane-overview.webp"
+                      width="1280" height="720" muted loop playsinline controls preload="none"></video>
+                    <figcaption>Overview: the whole matrix at once.</figcaption>
+                  </figure>
+                </div>
+                <div class="carousel-controls" hidden>
+                  <button type="button" class="carousel-step" data-step="-1" aria-label="Previous video">‹</button>
+                  <div class="carousel-dots"></div>
+                  <button type="button" class="carousel-step" data-step="1" aria-label="Next video">›</button>
+                </div>
+              </div>
             </article>
 
             <article class="project-item">

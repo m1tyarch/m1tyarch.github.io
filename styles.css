@@ -364,6 +364,102 @@ h1 .handle {
   outline-offset: -1px;
 }
 
+.carousel-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.carousel-slide figcaption {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.carousel-controls[hidden] {
+  display: none;
+}
+
+.carousel-dots {
+  display: flex;
+}
+
+.carousel-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--motion-duration) var(--motion-ease);
+}
+
+.carousel-controls button:hover {
+  color: var(--text-main);
+}
+
+.carousel-controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.carousel-dots button {
+  min-inline-size: 28px;
+}
+
+.carousel-dots button::before {
+  content: "";
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  transition: opacity var(--motion-duration) var(--motion-ease);
+}
+
+.carousel-dots button[aria-current="true"]::before {
+  opacity: 1;
+}
+
+.carousel-dots button[aria-current="true"] {
+  color: var(--text-main);
+}
+
+button:focus-visible,
+.carousel-track:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 .project-item .stack a {
   color: inherit;
   text-decoration: underline;
