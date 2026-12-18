@@ -409,32 +409,9 @@ a:focus-visible {
     scroll-margin-top: 24px;
   }
 
-  /* Horizontal snap carousel for projects on mobile */
   .projects-grid {
-    display: flex;
-    flex-direction: row;
-    overflow-x: auto;
-    gap: 1.4rem;
-    padding: 12px 0 1rem;
-    margin-top: -12px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* Trailing space so the final card snaps cleanly to the start edge */
-  .projects-grid::after {
-    content: "";
-    flex: 0 0 22%;
-  }
-
-  .projects-grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .project-item {
-    flex: 0 0 78%;
-    scroll-snap-align: start;
+    grid-template-columns: 1fr;
+    gap: 1.9rem;
   }
 
   .project-item p {
