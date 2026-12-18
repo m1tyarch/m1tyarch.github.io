@@ -121,21 +121,6 @@ body::before {
   );
 }
 
-/* --- Block Fade-in Animations --- */
-@keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* --------------------------------- */
-
 .container {
   width: min(92vw, var(--container));
   margin: 0 auto;
@@ -200,8 +185,6 @@ body::before {
 
 .intro {
   padding: 0 0 10px;
-  opacity: 0;
-  animation: fadeInUp 0.7s var(--motion-ease) forwards;
 }
 
 h1,
@@ -241,28 +224,6 @@ h1 .handle {
   padding: 40px 0 10px;
   margin-top: 34px;
   scroll-margin-top: 64px;
-  opacity: 0;
-  animation: fadeInUp 0.7s var(--motion-ease) forwards;
-}
-
-.section:nth-of-type(1) {
-  animation-delay: 0.15s;
-}
-
-.section:nth-of-type(2) {
-  animation-delay: 0.3s;
-}
-
-.section:nth-of-type(3) {
-  animation-delay: 0.45s;
-}
-
-.section:nth-of-type(4) {
-  animation-delay: 0.6s;
-}
-
-.section:nth-of-type(n + 5) {
-  animation-delay: 0.75s;
 }
 
 .section h2 {
@@ -340,14 +301,13 @@ h1 .handle {
 .error-links a:hover {
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.5);
-  transform: translateY(-1px);
 }
 
 .project-item h3 a:active,
 .connect-links-row > a:active,
 .connect-links a:active,
 .error-links a:active {
-  transform: translateY(0) scale(0.985);
+  transform: scale(0.985);
 }
 
 .project-item p {
@@ -505,21 +465,10 @@ a:focus-visible {
     transition: none;
   }
 
-  .project-item h3 a:hover,
   .project-item h3 a:active,
-  .connect-links-row > a:hover,
   .connect-links-row > a:active,
-  .connect-links a:hover,
   .connect-links a:active,
-  .error-links a:hover,
   .error-links a:active {
     transform: none;
-  }
-
-  .intro,
-  .section {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
   }
 }
