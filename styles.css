@@ -529,6 +529,37 @@ a:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+/* On wide screens the carousel leaves the column for the whole window:
+   the current clip in the middle, the edges of its neighbours beside it. */
+@media (min-width: 761px) {
+  .page {
+    overflow-x: clip;
+  }
+
+  .carousel {
+    --slide: min(1120px, 74vw);
+    width: 100vw;
+    margin-inline-start: calc(50% - 50vw);
+  }
+
+  .carousel-track {
+    gap: 24px;
+    padding-inline: calc((100vw - var(--slide)) / 2);
+  }
+
+  .carousel-slide {
+    flex-basis: var(--slide);
+    scroll-snap-align: center;
+    transition: opacity 0.3s var(--motion-ease);
+  }
+
+  /* Only once the script marks the current slide: without it none is. */
+  .carousel.is-ready .carousel-slide:not(.is-current) {
+    opacity: 0.4;
+    cursor: pointer;
+  }
+}
+
 @media (max-width: 760px) {
   .page {
     padding: calc(34px + env(safe-area-inset-top, 0px)) 0 72px;
@@ -570,6 +601,10 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .carousel-slide {
+    transition: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

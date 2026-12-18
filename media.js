@@ -24,8 +24,9 @@
 
     const show = (i) => {
       const slide = slides[Math.max(0, Math.min(i, slides.length - 1))];
+      // Centred: on wide screens a slide is narrower than the track.
       track.scrollTo({
-        left: slide.offsetLeft - track.offsetLeft,
+        left: slide.offsetLeft - track.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2,
         behavior: reduceMotion ? "auto" : "smooth",
       });
     };
@@ -33,9 +34,17 @@
     const markCurrent = (i) => {
       current = i;
       dots.forEach((dot, k) => dot.setAttribute("aria-current", String(k === i)));
+      slides.forEach((slide, k) => slide.classList.toggle("is-current", k === i));
       prev.disabled = i === 0;
       next.disabled = i === slides.length - 1;
     };
+
+    // The edge of a neighbour peeking in is a way to it, too.
+    slides.forEach((slide, i) =>
+      slide.addEventListener("click", () => {
+        if (i !== current) show(i);
+      }),
+    );
 
     prev.addEventListener("click", () => show(current - 1));
     next.addEventListener("click", () => show(current + 1));
@@ -45,13 +54,15 @@
     }
 
     // A slide counts as shown when most of it is on screen: in the track
-    // and in the page. Only then does its video play.
+    // and in the page. Only then does its video play. The ratio, not
+    // isIntersecting: a neighbour's edge peeking in intersects too.
+    const SHOWN = 0.6;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           const i = slides.indexOf(entry.target);
           const video = entry.target.querySelector("video");
-          if (entry.isIntersecting) {
+          if (entry.intersectionRatio >= SHOWN) {
             markCurrent(i);
             if (!reduceMotion) {
               video.preload = "auto";
@@ -63,11 +74,12 @@
           }
         }
       },
-      { threshold: 0.6 },
+      { threshold: SHOWN },
     );
     slides.forEach((slide) => observer.observe(slide));
 
     markCurrent(0);
     controls.hidden = false;
+    carousel.classList.add("is-ready");
   }
 })();
