@@ -300,8 +300,8 @@ h1 .handle {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.4rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.4rem;
   align-items: start;
 }
 
@@ -341,13 +341,27 @@ h1 .handle {
 }
 
 .project-item p {
-  max-width: 30ch;
+  max-width: 58ch;
 }
 
 .project-item .stack {
   margin-top: 0.82rem;
   color: var(--text-muted);
   font-size: 0.95rem;
+}
+
+.project-media {
+  margin: 1.4rem 0 0;
+}
+
+.project-media img,
+.project-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
 }
 
 .project-item .stack a {
@@ -440,12 +454,12 @@ a:focus-visible {
   }
 
   .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 1.9rem;
+    gap: 2.6rem;
   }
 
-  .project-item p {
-    max-width: none;
+  .project-media img,
+  .project-media video {
+    border-radius: 10px;
   }
 
   .connect-links-row {
