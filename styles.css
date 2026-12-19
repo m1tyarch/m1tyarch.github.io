@@ -537,7 +537,7 @@ a:focus-visible {
   }
 
   .carousel {
-    --slide: min(1120px, 74vw);
+    --slide: min(880px, 60vw);
     width: 100vw;
     margin-inline-start: calc(50% - 50vw);
   }
