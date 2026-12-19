@@ -543,7 +543,7 @@ a:focus-visible {
   }
 
   .carousel-track {
-    gap: 40px;
+    gap: 64px;
     padding-inline: calc((100vw - var(--slide)) / 2);
   }
 
