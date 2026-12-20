@@ -491,6 +491,11 @@ button:focus-visible,
   margin: 0;
 }
 
+/* The email link stays out of sight until contact.js gives it an address. */
+.connect-links a[hidden] {
+  display: none;
+}
+
 .social-icon-link {
   height: calc(1.3em + 1px);
 }
