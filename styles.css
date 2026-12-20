@@ -172,6 +172,7 @@ body::before {
 .top-nav a,
 .project-item h3 a,
 .connect-links a,
+.connect-links .email-copy,
 .connect-links-row > a,
 .error-links a {
   position: relative;
@@ -183,6 +184,7 @@ body::before {
 .top-nav a::after,
 .project-item h3 a::after,
 .connect-links a::after,
+.connect-links .email-copy::after,
 .connect-links-row > a::after,
 .error-links a::after {
   content: "";
@@ -313,6 +315,7 @@ h1 .handle {
 .project-item h3 a,
 .connect-links-row > a,
 .connect-links a,
+.connect-links .email-copy,
 .error-links a {
   color: var(--accent);
   text-decoration: none;
@@ -328,6 +331,7 @@ h1 .handle {
 .project-item h3 a:hover,
 .connect-links-row > a:hover,
 .connect-links a:hover,
+.connect-links .email-copy:hover,
 .error-links a:hover {
   color: var(--text-hover);
   border-color: var(--link-line-hover);
@@ -336,6 +340,7 @@ h1 .handle {
 .project-item h3 a:active,
 .connect-links-row > a:active,
 .connect-links a:active,
+.connect-links .email-copy:active,
 .error-links a:active {
   transform: scale(0.985);
 }
@@ -491,9 +496,36 @@ button:focus-visible,
   margin: 0;
 }
 
-/* The email link stays out of sight until contact.js gives it an address. */
-.connect-links a[hidden] {
+/* The email address: text that copies itself on click. It stays out of
+   sight until contact.js writes it in. */
+.connect-links .email-copy {
+  margin: 0;
+  border-width: 0 0 1px;
+  padding: 0 0 1px;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  user-select: text;
+}
+
+.connect-links .email-copy[hidden] {
   display: none;
+}
+
+.email-copy-status {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-duration) var(--motion-ease);
+}
+
+.email-copy[data-state="copied"] .email-copy-status {
+  opacity: 1;
 }
 
 .social-icon-link {
@@ -618,6 +650,7 @@ a:focus-visible {
   .project-item h3 a,
   .connect-links-row > a,
   .connect-links a,
+  .connect-links .email-copy,
   .error-links a {
     transition: none;
   }
@@ -625,6 +658,7 @@ a:focus-visible {
   .project-item h3 a:active,
   .connect-links-row > a:active,
   .connect-links a:active,
+  .connect-links .email-copy:active,
   .error-links a:active {
     transform: none;
   }
